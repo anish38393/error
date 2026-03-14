@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Typography & Defaults ─────────────────────────── */
+:root {
+  --saffron:      #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark:  #E6821A;
+  --navy:         #0033A0;
+  --navy-light:   #335CB2;
+  --navy-dark:    #002280;
+  --india-green:  #138808;
+  --india-green-light: #1BAB0B;
+  --ashoka:       #000080;
+  --white:        #ffffff;
+  --light-grey:   #f8fafc;
+  --border-grey:  #e2e8f0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+  background-color: var(--light-grey);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Premium Glassmorphism ────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.glass-nav {
+  background: rgba(0, 51, 160, 0.85); /* Navy with glass */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Animations ────────────────────────────────────── */
+@keyframes bounce-once {
+  0%, 100% { transform: translateY(0);    }
+  30%       { transform: translateY(-12px); }
+  60%       { transform: translateY(-6px);  }
+}
+
+.animate-bounce-once {
+  animation: bounce-once 0.7s ease-out;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+/* ─── Button Master ─────────────────────────────────── */
+.btn-saffron {
+  @apply inline-flex items-center justify-center bg-[#FF9933] text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-orange-500/20 hover:bg-[#E6821A] hover:scale-[1.02] active:scale-95;
+}
+
+.btn-navy {
+  @apply inline-flex items-center justify-center bg-[#0033A0] text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-blue-500/20 hover:bg-[#002280] hover:scale-[1.02] active:scale-95;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center border-2 border-gray-200 text-gray-700 px-6 py-2.5 rounded-xl font-bold transition-all hover:bg-gray-50 hover:border-gray-300 active:scale-95;
+}
+
+/* ─── Utilities ─────────────────────────────────────── */
+.text-saffron { color: var(--saffron); }
+.text-navy    { color: var(--navy); }
+.bg-navy      { background-color: var(--navy); }
+.bg-saffron   { background-color: var(--saffron); }
+
+.india-tricolor-gradient {
+  background: linear-gradient(to right, var(--saffron) 33.33%, #ffffff 33.33%, #ffffff 66.66%, var(--india-green) 66.66%);
+}
+
+.transition-premium {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
